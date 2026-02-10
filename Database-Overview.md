@@ -172,6 +172,27 @@ Any external interface should treat the database as:
 > **Operational truth**, not merely storage.
 
 ---
+## `project_narrative`
+
+### Purpose
+Captures short, structured narrative observations recorded during daily execution of project work.
+
+Entries preserve decisions, insights, risks, opportunities, and contextual notes that are not represented by tasks, time tracking, or status fields.  
+Data is optimized for chronological review, synthesis, and future AI-assisted analysis rather than transactional workflow behavior.
+
+### Key Columns
+
+| Column | Type | Description |
+|--------|------|-------------|
+| `narrative_id` | integer | Primary key |
+| `project_id` | integer | Associated project |
+| `contact_id` | integer | Related contact context |
+| `provider_id` | varchar(30) | Optional external/provider reference |
+| `narrative_date` | datetime | Timestamp of capture (defaults to current time) |
+| `narrative_verb` | varchar(20) | Constrained narrative category (e.g., NOTE, DECISION, INSIGHT, RISK, OPPORTUNITY) |
+| `narrative_text` | text | Unstructured narrative content |
+
+---
 
 # Next Steps for Documentation
 
